@@ -1,0 +1,132 @@
+
+## Problem: Brace Expansion (LeetCode 1087)
+
+### Problem idea (in simple words)
+
+You are given a string that may contain **braces `{}`**.
+Each brace contains **comma-separated characters**.
+
+You must generate **all possible strings** by picking **one character from each brace**, then return them in **sorted order**.
+
+---
+
+### Example
+
+**Input**
+
+```
+"{a,b}c{d,e}f"
+```
+
+**How to expand**
+
+* `{a,b}` → choose `a` or `b`
+* `c` → fixed
+* `{d,e}` → choose `d` or `e`
+* `f` → fixed
+
+All combinations:
+
+```
+acdf
+acef
+bcdf
+bcef
+```
+
+**Output**
+
+```
+["acdf","acef","bcdf","bcef"]
+```
+
+---
+
+## Key Observations
+
+1. Braces represent **choices**
+2. Characters outside braces are **fixed**
+3. The problem is essentially:
+
+   > Generate all combinations → **Cartesian Product**
+4. Final answer must be **sorted**
+
+---
+
+## Approach (Step-by-Step)
+
+1. Parse the string into a list of groups
+   Example:
+
+   ```
+   "{a,b}c{d,e}" → [["a","b"], ["c"], ["d","e"]]
+   ```
+
+2. Use **DFS / Backtracking** to build all possible strings
+
+3. Sort the result
+
+---
+
+## Python Code (WITHOUT COMMENTS)
+
+```python
+class Solution:
+    def expand(self, s: str):
+        groups = []
+        i = 0
+
+        while i < len(s):
+            if s[i] == "{":
+                i += 1
+                temp = []
+                while s[i] != "}":
+                    if s[i] != ",":
+                        temp.append(s[i])
+                    i += 1
+                groups.append(sorted(temp))
+            else:
+                groups.append([s[i]])
+            i += 1
+
+        res = []
+
+        def dfs(index, path):
+            if index == len(groups):
+                res.append(path)
+                return
+            for ch in groups[index]:
+                dfs(index + 1, path + ch)
+
+        dfs(0, "")
+        return res
+```
+
+---
+
+## Time & Space Complexity
+
+* Let `n` = number of brace groups
+* Let `k` = average choices per group
+
+**Time:** `O(k^n)`
+**Space:** `O(k^n)` (for storing results)
+
+---
+
+## Why this solution is optimal
+
+* Directly models the problem
+* Easy to understand
+* Uses recursion cleanly
+* Matches LeetCode expected constraints
+
+---
+
+If you want:
+
+* Iterative solution
+* Using `itertools.product`
+* Explanation of **Brace Expansion II (LeetCode 1096)**
+
+Just tell me 👍
